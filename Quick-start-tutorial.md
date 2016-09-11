@@ -21,21 +21,21 @@
 
 这是一个事件的指令。BetonQuest将使用他来确定这是什么类型的事件,和它究竟应该做什么。 `foo` 对应名字, `message` 对应类型 `你好,梦世界!` 则告诉了 message 类型需要显示什么. 在这种情况下, 如果你运行 `foo` 事件, 它将显示给你 `你好,梦世界!` 的文字。现在保存文件, 控制台输入 **/q reload** 指令,然后输入 **/q e \<name\> foo** 指令 (`q` 相当于 `quest` 的缩写, `e` 相当于 `event` 的缩写, `<name>` 是你的游戏ID `foo` 对应的是事件名称)。 它将会在你的聊天窗口显示白色的 `你好,梦世界!` 。
 
-Let's create another event, more complicated one. `teleport` seems complicated enough. As you can read in the _Events list_, it needs a single argument, the location. Press F3 and check out your current location (it's shown on the left, three numbers, `x`, `y` and `z`). Now add in _events.yml_ another line:
+来让我们创建第二个事件, 更加复杂的一个事件。 就先从 `teleport` 入手。 正如你看到的 _事件列表_, 他需要参数, 坐标。按下 F3 然后查看你当前的坐标 . 然后再 _events.yml_ 文件中添加新的一行,内容如下:
 
-    bar: location 100;200;300;world
+    bar: location x;y;z;worldname
 
-and replace `100` with your `x` coordinate, `200` with `y` and `300` with `z`. `world` needs to be replaced with your current world's name. Save the file, reload the plugin and run this event with a command described before. It should teleport you to the location you have specified.
+保存文件, 重载插件,然后使用命令执行当前事件. 它应该会把你传送到指定位置。
 
-Congratulations, you have just created your first events. Go ahead and do some experiments with other event types. You can find them in _Events list_ chapter. Once you're done let's start learning conditions.
+恭喜你，你刚刚创建了第一个事件。 让我们继续和其他事件一起做些实验. 你可以在 _Events list_ 章节中找到它们。一旦你看完了他们，那就让我们来学习条件章节。
 
-### Conditions
+### 条件(Conditions)
 
-Open the _conditions.yml_ file and add there a new line:
+打开 _conditions.yml_ 文件，然后在尾部添加新的一行:
 
     foo: location 100;200;300;world;5
 
-Can you see how we named the `foo` condition in the same way as the `foo` event? They are not connected in any way. Condition names and event names are separated, so you can give them the same name without any problems. Now let's look at the instruction string. As you can suspect, `location` is a type of the condition. This one means that we'll be checking if the player is near that location (you should change the location to the place where you're standing right now, so you don't have to run around the world). Note that at the end of location argument there is an additional number, `5`. This is the maximum distance you can be away from the location to meet the condition. Alright, save the file and reload the plugin.
+你可以看到我们又以 `foo` 命名了这个条件,就如同 `foo` 事件一样。 其实他们并没有任何关联。条件和事件名字是完全不同的, 所以你不用担心重复命名。 Now let's look at the instruction string. As you can suspect, `location` is a type of the condition. This one means that we'll be checking if the player is near that location (you should change the location to the place where you're standing right now, so you don't have to run around the world). Note that at the end of location argument there is an additional number, `5`. This is the maximum distance you can be away from the location to meet the condition. Alright, save the file and reload the plugin.
 
 Now walk to the location you have defined in the condition. Try to stand on the exact block corresponding to that location. Issue **/q c \<name\> foo** command (`c` is shortcut for `condition`). It should show you "checking condition blah blah blah: **true**". We're focusing on that last word, **true**. This means that you're meeting the condition: you're standing withing 5 block radius of the location. Now move 2 blocks away and issue that command again. You should still be meeting the condition. Walk 4 more blocks away and try now. It should show **false**. You are now outside of that 5 block radius. Get it? Great.
 
