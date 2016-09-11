@@ -19,7 +19,7 @@
 
     foo: message 你好,梦世界!
 
-This is an event instruction. BetonQuest will use it to determine what type of event it is and what exactly should it do. `foo` is the name, `message` is the type and `Hello world!` tells the message type what it needs to display. In this case, if you run `foo` event, it will display to you `Hello world!` message. Now save the file, issue **/q reload** command and run the event with **/q e \<name\> foo** command (`q` is shortcut for `quest`, `e` is shortcut for `event`, `<name>` is your Minecraft name without the brackets and `foo` is the name of the event we've just created). It should show you white `Hello world!` message in the chat.
+这是一个事件的指令。BetonQuest将使用他来确定这是什么类型的事件,和它究竟应该做什么。 `foo` 对应名字, `message` 对应类型 `你好,梦世界!` 则告诉了 message 类型需要显示什么. 在这种情况下, 如果你运行 `foo` 事件, 它将显示给你 `你好,梦世界!` 的文字。现在保存文件, 控制台输入 **/q reload** 指令,然后输入 **/q e \<name\> foo** 指令 (`q` 相当于 `quest` 的缩写, `e` 相当于 `event` 的缩写, `<name>` 是你的游戏ID `foo` 对应的是事件名称)。 它将会在你的聊天窗口显示白色的 `你好,梦世界!` 。
 
 Let's create another event, more complicated one. `teleport` seems complicated enough. As you can read in the _Events list_, it needs a single argument, the location. Press F3 and check out your current location (it's shown on the left, three numbers, `x`, `y` and `z`). Now add in _events.yml_ another line:
 
