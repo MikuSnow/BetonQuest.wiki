@@ -2,9 +2,9 @@
 
 **Documentation for 1.8 versions**
 
-BetonQuest is advanced and powerful quests plugin. It offers RPG-style conversations with NPCs and a very flexible quest system. Instead of being limited to creating "quest" objects with take requirements and completion rewards, BetonQuest allows you to freely define what should happen (events), if it should happen (conditions) and what needs to be done for it to happen (objectives). Your quests don't have to look like "kill, bring, get reward": you can create multi-threaded stories, narrated with NPC conversations, with multiple endings affecting the player's gameplay in many ways.
+BetonQuest是一个先进而且强大的任务插件. 他提供了非常灵活的RPG模式的NPC对话任务. 并不局限于创建那种为了领取奖励而完成的 "quest" objects , BetonQuest 允许你自定义应该完成/发生什么(events), 比如它在某种条件(conditions)下会发生,然后发生了当前这种条件后需要达成什么 (objectives). 你创建的任务并不局限于 "kill, bring, get reward", 你可以创建各种剧情任务,支线任务, 通过与NPC对话, 来达成不通的目标.
 
-## Features
+## 功能
 
 * **Much more than just a questing plugin**
 * **Powerful event system**: anything you want can happen anywhere in a quest
