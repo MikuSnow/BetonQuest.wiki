@@ -2,10 +2,10 @@
 
 ## Commands
 
-* **/j** - gives the journal
-* **/backpack** - opens the backpack
-* **/q** - lists all available admin commands
-* **/q reload** - reloads the plugin
+* **/j** - 获取任务笔记
+* **/backpack** - 打开背包
+* **/q** - 列出所有命令
+* **/q reload** - 重载插件
 * **/q objectives \<playerName\> [list/add/del] [instruction]** - shows player's currently active objectives
 * **/q tags \<playerName\> [list/add/del] [tag]** - lists all player's tags
 * **/q points \<playerName\> [list/add/del] [category] [amount]** - lists all player's points in all categories
