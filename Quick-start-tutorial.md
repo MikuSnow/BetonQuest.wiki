@@ -1,23 +1,23 @@
-# Quick start tutorial
+# 快速开始教程
 
-The first thing you probably want to after installing the plugin is to check out how it's working. If you want to use inventory GUI open _config.yml_ and change `default_conversation_IO` to `chest`, save the file and issue **/q reload** command on the server.
+首先,你可能想知道这个插件是如何工作的. 如果你想使用箱子界面,那么修改 _config.yml_ 文件中的 `default_conversation_IO` 为 `chest`, 保存之后,控制台输入 **/q reload** 即可.
 
-Now log in and place somewhere in the world a block of stained clay. On top of it put a head (can be a Creeper's head), and on the side of the clay block place a sign. Write this on first and second line:
+然后登陆游戏,放置一个彩色的粘土块. 然后在上门放置一个头颅,然后再粘土块上面放置一个木牌,并且写上下面的文字:
 
     [NPC]
     Innkeeper
 
-Done. Now right-click on the NPC's head. The conversation should start. If it did not, check if you correctly built the NPC. Ask the Innkeeper for some quests. He will tell you to cut some trees. If you want, type **/journal** to get the journal and see a new entry. Now, don't try to place any wood blocks. BetonQuest will detect that and increase the number of blocks to destroy. Just go and find some trees. Cut them down and if you're in creative mode, give yourself 16 blocks of wood. Now you can return to Innkeeper and give him the wood. You will receive the reward.
+完成之后. 右键头颅. 就可以显示对话啦. 如果没有任何反应,确定你步骤正确. 和 Innkeeper 对话获取任务. 他会让你砍一些树. 如果你想,你可以输入 **/journal** 获取一个任务笔记来查看任务进度. 现在开始,不要破坏任何木头,否则插件会增加你需要砍树的数量！去寻找一些树木来砍！砍了16个木头后,你可以去找 Innkeeper 来获取任务奖励啦.
 
-## Using events and conditions
+## 使用 事件(events) 和 条件(conditions)
 
-Now that you know how a (very) simple quest looks like time to start learning how to write something similar. Let's start with events. We won't do conversations just now, since they heavily use events and conditions, so you need to know them first. You can read complete reference to events in the _Reference_ chapter. Do that now or just continue with this tutorial.
+现在你知道一个常见任务是如何工作的了,是时候开始尝试自己写任务了.让我们从事件开始. 我们不会从对话开始,因为这种就用到了大量的事件和条件, 所以我们先来熟悉一下他们！ 你可以在 _参考_ 章节中引用的事件也可以学习当前教程！
 
-### Events
+### 事件(Events)
 
-Let's just open _events.yml_ file inside the _default_ package. At the end add a new line: 
+在 _default_ 文件夹中打开 _events.yml_ 文件. 在最后添加一行文字如下: 
 
-    foo: message Hello world!
+    foo: message 你好,梦世界!
 
 This is an event instruction. BetonQuest will use it to determine what type of event it is and what exactly should it do. `foo` is the name, `message` is the type and `Hello world!` tells the message type what it needs to display. In this case, if you run `foo` event, it will display to you `Hello world!` message. Now save the file, issue **/q reload** command and run the event with **/q e \<name\> foo** command (`q` is shortcut for `quest`, `e` is shortcut for `event`, `<name>` is your Minecraft name without the brackets and `foo` is the name of the event we've just created). It should show you white `Hello world!` message in the chat.
 
