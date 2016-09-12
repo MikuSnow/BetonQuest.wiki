@@ -58,23 +58,23 @@
     add_beton_tag: tag add beton
     del_beton_tag: tag del beton
 
-这种命名可以让你很好的知道它代表着什么.。假设你有100个事件如下, `foo24`, `bar65`, `baz12` 等等， 我想你会疯了的。 所有， `add_beton_tag` 事件在这代表给玩家添加 `beton` 标签, `del_beton_tag` 移除标签. 保存文件重载插件，然后运行这个事件。 嗯。。。有什么事情发生了吗? 输入 **/q t \<name\>** 指令(`t` 是 `tags` 的缩写)。 会给你显示一些列表条目， 现在注意 `default.beton`, 其余的条目都是归属于客栈老板的。 好了, `default` 是标签包的名字, 然后 `beton` 是标签的名字, 如同定义 `add_beton_tag` 事件。 现在运行 `del_beton_tag` 事件。  `default.beton` 从列表中消失了! And that's it, you know how to add and remove tags. Pretty useless.
+这种命名可以让你很好的知道它代表着什么.。假设你有100个事件如下, `foo24`, `bar65`, `baz12` 等等， 我想你会疯了的。 所有， `add_beton_tag` 事件在这代表给玩家添加 `beton` 标签, `del_beton_tag` 移除标签. 保存文件重载插件，然后运行这个事件。 嗯。。。有什么事情发生了吗? 输入 **/q t \<name\>** 指令(`t` 是 `tags` 的缩写)。 会给你显示一些列表条目， 现在注意 `default.beton`, 其余的条目都是归属于客栈老板的。 好了, `default` 是标签包的名字, 然后 `beton` 是标签的名字, 如同定义 `add_beton_tag` 事件。 现在运行 `del_beton_tag` 事件。  `default.beton` 从列表中消失了! 你现在明白了如何添加与删除标签。
 
-Nothing could be more wrong. Tags are one the most powerful things in BetonQuest. They just need to be used with `tag` condition. Open _conditions.yml_ and add
+标签在 BetonQuest 中是最棒的功能之一。 只需要使用 `tag` 条件即可. 打开 _conditions.yml_ 然后添加一行
 
     has_beton_tag: tag beton
 
-line. As you can imagine, `tag` is the type of a condition (the same as `tag` event, but these are not the same things - one is an event, the other one is a condition) and `beton` is the name of the tag. You don't have to specify `default.beton`, but you can if you want. Now save, reload and check it with a command. It should show **false**, since you have removed the tag with `del_beton_tag` event. Add it again with `add_beton_tag` event and check the `has_beton_tag` condition again. Now it will show **true**.
+你可以想象，`tag` 是一个条件的类型(如同 `tag` 事件,但是他们不是同一种东西，一个是事件，一个是条件)，并且 `beton` 是一个标签名。你不需要指定 `default.beton`，当然，如果你想要也是可以的。现在保存文件，然后使用指令运行它。当你删除了 `del_beton_tag` 后应该会显示 **false**，重新添加 `add_beton_tag` 事件，然后检查 `has_beton_tag` 条件，现在应该会显示 **true**
 
-Now you probably understand how powerful this system is. You could for example set a tag on the first time the player talks with an NPC, and if the NPC sees that tag next time they talk, he will tell something different, like "welcome back".
+你现在知道这个系统又多强大了吧!利用这个系统你可以做很多功能，比如你可以设置，NPC在第二次或以上遇到玩家，会和玩家说已经”欢迎回来”
 
-## Creating objectives
+## 创建目标(Creating objectives)
 
-Time to write some objectives! Open the _objectives.yml_ file and add a new line:
+是时候写一些目标啦! 打开 _objectives.yml_ 文件，然后添加新行:
 
-    kill_creepers: mobkill creeper 3 events:bar conditions:has_beton_tag
+    kill_creepers: mobkill creeper 3 events:baz conditions:has_beton_tag
 
-Now let's analyze it. `kill_creepers` is a name of the objective. `mobkill` is a type. In this case, to complete the objective the player will have to kill some mobs. `creeper` is a type of the mob, so we know that these mobs will have to be Creepers. `3` is the amount. It means that the player has to kill 3 Creepers. `events:bar` means than once the player kills those Creepers, the `bar` event will be run (it's the teleportation event). `conditions:has_beton_tag` tells us that the player will have to have `beton` tag while killing Creepers to complete the objective. Save it, reload the plugin and issue **/q o \<name\> add kill_creepers** command (`o` is for `objective`, `add` tells the plugin to add an objective).
+现在让我们分析它. `kill_creepers` 是当前目标的名字. `mobkill` 是一个类型。在这种情况下，玩家想要完成目标，不得不杀死一些生物。`creeper` 是生物的一个类型，`3` 是指要杀死3个苦力怕。`events:bar` 表示当玩家杀死了3个苦力怕后，`baz` 事件将会运行(之前设置的坐标事件)。`conditions:has_beton_tag` 则表示玩家必须拥有 `beton` 标签才能击杀苦力怕来完成目标。保存然后重载插件，运行 **/q o \<name\> add kill_creepers** 指令(`o` 是 objective` 的缩写) `add` 为添加目标。
 
 Now you can check if you actually have this objective with **/q o \<name\>** command, it will show you all your active objectives. It should show `default.kill_creepers`. Alright, remove (yes, remove!) the `beton` tag from you and find some Creepers to kill. Once you killed 3 of them you will notice that nothing happened. It's because `has_beton_tag` condition is not met, so the objective does not count your progress. Now add the tag again and kill another Creepers. When the third is dead you should be teleported to the location defined in `bar` event.
 
