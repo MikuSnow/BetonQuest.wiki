@@ -107,19 +107,19 @@
 
 当你保存并且重载之后，与NPC对话，你能发现有两个对话了分别是: `你好！` and `我在赶路，抱歉！` 随便选择一个选项，然后对话将会结速，这是因为你没有定义后续的选项。
 
-我们继续添加新的选项，比如`weather` 内容为: `今天天气真好`, 然后使`hello` 选项连接到这个上面。当你保存并且重载后，当你对NPC说`你好！`的时候，NPC会对你说`今天天气真好!`，我想到这个时候，你就明白他是如何工作的了！
+我们继续添加新的选项，比如`weather` 内容为: `今天天气真好！`, 然后使`hello` 选项连接到这个上面。当你保存并且重载后，当你对NPC说`你好！`的时候，NPC会对你说`今天天气真好!`，我想到这个时候，你就明白他是如何工作的了！
     NPC_options:
       greeting:
-        text: Hi there, traveler!
+        text: 嘿，伙计，看这里！
         pointers: hello, bye
       weather:
-        text: Nice weather.
+        text: 今天天气真好！
     player_options:
       hello:
         text: Hello!
         pointer: weather
       bye:
-        text: I need to go, sorry.
+        text: 我在赶路，抱歉！
 
 现在，每当你和NPC对话的时候，他都会说一模一样的内容。如果设置成第二次聊天，你会告诉他你的名字，这样会不会很棒？我们可以利用 `标签` 来实现。定义一个 `meet_miner` 事件 和 `has_met_miner` 条件。 当你和NPC第一次聊天的时候，他会通过 `标签`来检查你是否和他是第一次见面。如果没有，他会给你打上一个见过面的标签, 然后下次你们聊天的时候，他就可以知道你的名字啦。
 
@@ -128,12 +128,12 @@
     first: first_greeting
     NPC_options:
       first_greeting:
-        text: Hi there, traveler!
+        text: 嘿，伙计，看这里！
         condition: '!has_met_miner'
         event: meet_miner
         pointers: hello, bye 
 
-This means: `first_greeting` should be used if the player **does not** pass `has_met_miner` condition (meaning he doesn't have a tag because he haven't talked to the NPC yet). When this option is used, it will fire `meet_miner` event and display `hello` and `bye` options. Alright, but what happens if the player met the Miner and now negated `has_met_miner` condition doesn't work? NPC will try to use next option defined in `first` setting. There is none yet, so let's add it.
+这代表着，`first_greeting` 条目会在玩家 *未* 通过 `has_met_miner` 条件判断的时候生效(因为玩家未对话，所以未被打上对应的标签。)。当选项被使用，将会触发 `meet_miner` 事件，并且显示 `hello` 和 `bye` 的选项。下面，如果给玩家打上了标签，那么当玩家第二次与NPC对话的时候，选项不就没有了吗?是的，所以我们需要添加其他的选项来使玩家能够正常对话！让我们看看下面的例子：
 
     first: first_greeting,regular_greeting
     NPC_options:
@@ -141,30 +141,30 @@ This means: `first_greeting` should be used if the player **does not** pass `has
         text: Hi %player%!
         pointers: hello, bye
 
-This option does not have any conditions, so if the `first_greeting` fails, the NPC will always choose this one. Now take a look at the `%player%` thing. It's a variable. In this place it will show your name. There are more than this one, they are described in _Reference_ chapter. Alright, save&reload and start the conversation. If you did everything correctly, the Miner should greet you as a "traveler", and the second time you talk to him, he should greet you with your Minecraft name.
+这个选项没有任何的使用条件，如果当 `first_greeting` 失败,NPC总会选择这一个条目来进行对话。现在，让我们看看 `%player%`。这是一个变量，这个编辑在执行的时候将会替换成你的名字。当然这里有许许多多的变量可以使用，在 _Variables List_ 章节中你可以看到他们。保存然后重载，如果你做的都没问题，那么第一次对话的时候，NPC会把你当成一个旅客，第二次就会知道你的名字了。
 
-Here's the whole conversation you created, so you can check if you understood everything correctly:
+下面是全部的对话例子，你可以参考一下来学习:
 
     quester: Miner
     first: first_greeting,regular_greeting
     NPC_options:
       first_greeting:
-        text: Hi there, traveler!
+        text: 嘿，伙计，看这里！
         condition: '!has_met_miner'
         event: meet_miner
         pointers: hello, bye 
       regular_greeting:
-        text: Hi %player%!
+        text: 你好呀,%player%!
         pointers: hello, bye
       weather:
-        text: Nice weather.
+        text: 今天天气真好。
     player_options:
       hello:
-        text: Hello!
+        text: 你好！
         pointer: weather
       bye:
-        text: I need to go, sorry.
+        text: 我在赶路，抱歉！
 
-Now you should experiment some more with this conversation, you can help yourself by looking at the _innkeeper.yml_ file. Try to understand how that conversation works step by step. As the excercise you should complete the Miner NPC, so he asks you to mine some iron ore, then smelt it in the furnace, next craft an armor with it and return to him wearing this armor.
+现在，你应该尝试做更多的对话，你可以通过阅读 _innkeeper.yml_ 来学习，试着了解一步一步是如何工作的。下面你可以尝试自己独立做一个简单的任务，比如与矿工对话，他会要求你找一些矿石，然后使用熔炉冶炼，最后做出铁质盔甲拿给矿工。
 
-You might want to check out the _Reference_ chapter to see how to handle items in your quests and how to add entries to the journal. If you want to use Citizens NPCs instead of the ones made with clay you will find information you need in that chapter too. To find out more about events, conditions, objectives and variables, take a look at the appropriate lists (after the _Reference_ chapter).
+你可以在其他章节目录中查看更多的物品，目标，事件等说明，当你把这些都理解透彻了，相信你可以很容易的就创建出各种任务。
