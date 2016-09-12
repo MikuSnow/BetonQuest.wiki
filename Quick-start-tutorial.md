@@ -23,7 +23,7 @@
 
 来让我们创建第二个事件, 更加复杂的一个事件。 就先从 `teleport` 入手。 正如你看到的 _事件列表_, 他需要参数, 坐标。按下 F3 然后查看你当前的坐标 . 然后再 _events.yml_ 文件中添加新的一行,内容如下:
 
-    bar: location x;y;z;worldname
+    bar: teleport x;y;z;worldname
 
 保存文件, 重载插件,然后使用命令执行当前事件. 它应该会把你传送到指定位置。
 
@@ -72,44 +72,42 @@
 
 是时候写一些目标啦! 打开 _objectives.yml_ 文件，然后添加新行:
 
-    kill_creepers: mobkill creeper 3 events:baz conditions:has_beton_tag
+    kill_creepers: mobkill creeper 3 events:bar conditions:has_beton_tag
 
-现在让我们分析它. `kill_creepers` 是当前目标的名字. `mobkill` 是一个类型。在这种情况下，玩家想要完成目标，不得不杀死一些生物。`creeper` 是生物的一个类型，`3` 是指要杀死3个苦力怕。`events:bar` 表示当玩家杀死了3个苦力怕后，`baz` 事件将会运行(之前设置的坐标事件)。`conditions:has_beton_tag` 则表示玩家必须拥有 `beton` 标签才能击杀苦力怕来完成目标。保存然后重载插件，运行 **/q o \<name\> add kill_creepers** 指令(`o` 是 objective` 的缩写) `add` 为添加目标。
+现在让我们分析它. `kill_creepers` 是当前目标的名字. `mobkill` 是一个类型。在这种情况下，玩家想要完成目标，不得不杀死一些生物。`creeper` 是生物的一个类型，`3` 是指要杀死3个苦力怕。`events:bar` 表示当玩家杀死了3个苦力怕后，`bar` 事件将会运行(之前设置的坐标事件)。`conditions:has_beton_tag` 则表示玩家必须拥有 `beton` 标签才能击杀苦力怕来完成目标。保存然后重载插件，运行 **/q o \<name\> add kill_creepers** 指令(`o` 是 objective` 的缩写) `add` 为添加目标。
 
-Now you can check if you actually have this objective with **/q o \<name\>** command, it will show you all your active objectives. It should show `default.kill_creepers`. Alright, remove (yes, remove!) the `beton` tag from you and find some Creepers to kill. Once you killed 3 of them you will notice that nothing happened. It's because `has_beton_tag` condition is not met, so the objective does not count your progress. Now add the tag again and kill another Creepers. When the third is dead you should be teleported to the location defined in `bar` event.
+现在你可以输入指令 **/q o \<name\>** 来查看你的目标, 这将显示你所有正在计激活的目标. 目前，他应该显示的是 `default.kill_creepers`。然后移除 `beton` 标签，然后找一些苦力怕来击杀。 当你击杀三个的时候，你会发现，啥事都没发生。这因为 `has_beton_tag` 条件未满足, 所以你没法开始完成你的目标。现在讲`beton` 标签再次添加回去，然后击杀三个苦力怕，当你击杀第三个之后，你会被`bar` 事件给传送到指定坐标。 
 
-Congratulations, now you know how to use objectives. You should experiment with other types now, since objectives will be used very often in your quests. Once you're done check out the _Writing your first conversation_ chapter to use your knowledge to write your fisrt conversation.
+恭喜你，现在你知道了如何使用目标了。你需要尝试其他的类型，来完成你的任务编写。下面我们可以来学习如何写一段自定义对话了！
 
-## Writing your first conversation
+## 写出你的第一次对话(Writing your first conversation)
 
-Now that you have seen BetonQuest in action and understood events, conditions and objectives, it's time for writing your first conversation. There's a _conversations_ directory inside the default package. It contains a single file, _innkeeper.yml_. This is the conversation with Innkeeper, the one who asks you to cut some trees. Open it, we'll use that for reference. Now create a new file, let's say _miner.yml_. Now type (don't copy-paste it, you'll learn better while typing) that into the file:
+现在，你学会了事件，条件和目标，是时候开始创建一段对话了。在 _conversations_ 目录中，你可以找到 _innkeeper.yml_文件，这是自带的一个任务对话。现在创建一个新的文件，比如 _miner.yml_ 。 然后输入下面的文字(最好不要复制，如果你亲自写的话，会更好的帮助你理解)：
 
     quester: Miner
     first: greeting
     NPC_options:
       greeting:
-        text: Hi there, traveler!
+        text: 嘿，伙计，看这里！
 
-It's the most basic conversation possible. The NPC named `Miner` upon starting the conversation will use `greeting` option, which means he will say `Hi there, traveler!`. Then the conversation will end, because there are no player options defined.
+这是最基本的对话格式。NPC名字叫做 `Miner` 当你与他对话的时候，他会向你说一句 `嘿，伙计，看这里！`。 然后对话结速，因为你没有设定其余的选项。
 
-Now you need to link the conversation with an NPC. You do that in the _main.yml_ file. Open it now. As you can see, _inkeeper.yml_ conversation is linked to `Innkeeper` word. It's the one you have put on the sign, remember? Now, add another line under the Innkeeper: `Miner: miner.yml`, save the file and reload the server. This will link our new conversation with the NPC named "Miner". Construct a new NPC on the server, give him a sign with "Miner" name and click on the head.
+你现在需要将当前对话连接到NPC身上。你可以在 _main.yml_ 文件中设定。如同你在 _inkeeper.yml_ 文件中看到的 `Innkeeper` 单词。 就像教程最开始那样，还记得吗? 现在在Innkeeper下面添加新的一行 `Miner: miner.yml`, 保存插件，然后重载服务器。然后如同一开始创建那样，防止木牌，创建一个NPC，然后右键头颅。
 
-Guess what, the conversation finished right after it started. The Miner just said `Hi there, traveler!`, as expected. Now go to the conversation file and edit it (again, manually, no copy-paste!) so the options look like this:
-
-    NPC_options:
+你猜发生了什么？对话一开始就结束了。NPC说了一句话，然后就没有下文了。所以我们需要像下面这样去编辑：
+    NPC_optopns:
       greeting:
-        text: Hi there, traveler!
-        pointers: hello, bye
+        text: 嘿，伙计，看这里！
+        pointers: hello,bye
     player_options:
       hello:
-        text: Hello!
+        text：你好！
       bye:
-        text: I need to go, sorry.
+        text: 我在赶路，抱歉！
 
-When you save the file, reload the plugin and start the conversation again you will notice that there are two options for you to choose: `Hello!` and `I need to go, sorry.` Choosing any of them will end the conversation, because these options did not specify any pointers.
+当你保存并且重载之后，与NPC对话，你能发现有两个对话了分别是: `你好！` and `我在赶路，抱歉！` 随便选择一个选项，然后对话将会结速，这是因为你没有定义后续的选项。
 
-Now add a new NPC option, for example `weather` with text `Nice weather.` and make `hello` player option point to it. When you save&reload, the Miner should say `Nice weather.` when you tell him `Hello!`. I think you get how it works.
-
+我们继续添加新的选项，比如`weather` 内容为: `今天天气真好`, 然后使`hello` 选项连接到这个上面。当你保存并且重载后，当你对NPC说`你好！`的时候，NPC会对你说`今天天气真好!`，我想到这个时候，你就明白他是如何工作的了！
     NPC_options:
       greeting:
         text: Hi there, traveler!
@@ -123,9 +121,9 @@ Now add a new NPC option, for example `weather` with text `Nice weather.` and ma
       bye:
         text: I need to go, sorry.
 
-Now, every time you talk to the Miner, he will say the same thing. It would be nice if the second time you talk to him he knew your name. We can do that with tags. Define a `meet_miner` event and `has_met_miner` condition. When you talk to the Miner for the first time, he will check if you have met him. If not, he will meet you (with that event) and next time you talk, the condition will be passed and he will use your name.
+现在，每当你和NPC对话的时候，他都会说一模一样的内容。如果设置成第二次聊天，你会告诉他你的名字，这样会不会很棒？我们可以利用 `标签` 来实现。定义一个 `meet_miner` 事件 和 `has_met_miner` 条件。 当你和NPC第一次聊天的时候，他会通过 `标签`来检查你是否和他是第一次见面。如果没有，他会给你打上一个见过面的标签, 然后下次你们聊天的时候，他就可以知道你的名字啦。
 
-Now, rename `greeting` NPC option to `first_greeting`. Add `meet_miner` event and negated `has_met_miner` condition (negated because this option should only show if the player has not met the Miner yet). You will need to surround the condition with `''`, because strings cannot start with exclamation marks in YAML. It should look like this:
+重命名 `greeting` NPC option选项为 `first_greeting`。 添加 `meet_miner` 事件和否定 `has_met_miner` 条件 (否定条件是因为这只会在第一次见面才会触发)。 你需要使用`''`字符将否定条件括起来, 如下:
 
     first: first_greeting
     NPC_options:
