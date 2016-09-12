@@ -35,15 +35,15 @@
 
     foo: location 100;200;300;world;5
 
-你可以看到我们又以 `foo` 命名了这个条件,就如同 `foo` 事件一样。 其实他们并没有任何关联。条件和事件名字是完全不同的, 所以你不用担心重复命名。 Now let's look at the instruction string. As you can suspect, `location` is a type of the condition. This one means that we'll be checking if the player is near that location (you should change the location to the place where you're standing right now, so you don't have to run around the world). Note that at the end of location argument there is an additional number, `5`. This is the maximum distance you can be away from the location to meet the condition. Alright, save the file and reload the plugin.
+你可以看到我们又以 `foo` 命名了这个条件,就如同 `foo` 事件一样。 其实他们并没有任何关联。条件和事件名字是完全不同的, 所以你不用担心重复命名。 现在让我们看下上面那段文字的说明。`location` 是条件的一种， 这代表着，我们会检测玩家是否在坐标附近。 注意一下最后的一个变量, `5`. 这代表着你可以离指定坐标最远5格。然后保存文件，重载插件把。
 
-Now walk to the location you have defined in the condition. Try to stand on the exact block corresponding to that location. Issue **/q c \<name\> foo** command (`c` is shortcut for `condition`). It should show you "checking condition blah blah blah: **true**". We're focusing on that last word, **true**. This means that you're meeting the condition: you're standing withing 5 block radius of the location. Now move 2 blocks away and issue that command again. You should still be meeting the condition. Walk 4 more blocks away and try now. It should show **false**. You are now outside of that 5 block radius. Get it? Great.
+然后走到指定的坐标， 使用指令 **/q c \<name\> foo**  (`c` 是 `condition` 的缩写)。 它应该显示 "检查条件等等: **true**". 我们需要注意的是最后的, **true**. 这意味着你满足了条件：你站在离坐标半径5格内的位置，然后移动两格左右再运行一次命令。你依然可以看到之前的提示，再移动四格并且运行命令。这次，提示会变成 **false** 。你现在离坐标已经超过了五格距离。懂了吗？很好！
 
-Now I'll show you the simplest use of those conditions. Open the _events.yml_ file again, and at the end of `foo` instruction add `conditions:foo` argument. By the way, rename `foo` event to `baz`, so the names won't get confusing. Now you should have something like
+现在，我将会向你展示最基础的条件使用，打开 _events.yml_ , 在foo最后添加 `conditions:foo` 。 顺便说一下, 重命名 `foo` 事件为 `baz`, 这样名字不会混乱. 然后，你添加的一行应该是这样子的。
 
     baz: message Hello world! conditions:foo
 
-Now `baz` event will run only if it meets `foo` condition. Reload the plugin, walk outside of the 5 block radius and try to run `baz` event. Puff, nothing happens. It's because you're not meeting `foo` condition. Walk into the radius again and try to run that event now. It should happily display the `Hello world!` message.
+现在 `baz` 事件 只会在符合 `foo` 条件的情况下触发。 重载插件, 走远点，运行 `baz` 事件。 无效，什么事情也不会发生。 这是因为你没有满足 `foo` 条件。 走到之前设定的坐标五格之内，然后运行 `baz` 事件。 它将正确的显示 `你好，梦世界!` 的信息.
 
 It's very nice that we can add such conditions, but the problem is: what if you wanted to display the message only if the player is _outside_ the radius? Don't worry, you don't have to specify `inverted_location` condition or anything like that. You can simply negate the condition. Negation makes the condition behave in the exact opposite way, in this case it `foo` will be met only if the player is outside of the 5 block radius, and it won't be met if he's inside. Open the _events.yml_ and add an exclamation mark before the `foo` condition, so it looks like
 
