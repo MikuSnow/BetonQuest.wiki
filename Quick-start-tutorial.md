@@ -45,20 +45,20 @@
 
 现在 `baz` 事件 只会在符合 `foo` 条件的情况下触发。 重载插件, 走远点，运行 `baz` 事件。 无效，什么事情也不会发生。 这是因为你没有满足 `foo` 条件。 走到之前设定的坐标五格之内，然后运行 `baz` 事件。 它将正确的显示 `你好，梦世界!` 的信息.
 
-It's very nice that we can add such conditions, but the problem is: what if you wanted to display the message only if the player is _outside_ the radius? Don't worry, you don't have to specify `inverted_location` condition or anything like that. You can simply negate the condition. Negation makes the condition behave in the exact opposite way, in this case it `foo` will be met only if the player is outside of the 5 block radius, and it won't be met if he's inside. Open the _events.yml_ and add an exclamation mark before the `foo` condition, so it looks like
+非常好，我们可以这样添加条件, 但是你可能有个新的疑问:如何设置当玩家在范围 _之外_ 的时候显示指定信息? 不用担心， 你不用再重新添加 `inverted_location` 之类的条件， 你可以很简单的设置。 否定的意思与之前完全相反，比如之前设定的五格范围内，现在变成了，只要不在那个范围内都会判定为符合条件。实现否定只需要打开 _events.yml_ 然后再 `foo` 条件前面添加一个英文字符的感叹号`!`, 如同下方
 
     baz: message Hello world! conditions:!foo
 
-This means "display message `Hello world!` if the `foo` condition is _not met_". Save the file, reload the plugin and run the event inside and outside of the radius to see how it works.
+这代表着 "当 _不满足_ `foo` 条件的时候显示信息 `你好，梦世界!` 。保存文件重载插件，然后在坐标范围之外执行事件来看看是否成功运行。
 
-## Basic tags
+## 基本的标签(Basic tags)
 
-Now that you know how to use events and conditions I'll show you what tags are. Create new events:
+现在你知道了如何使用条件与标签，我将想你展示什么是标签。创建一个新的事件:
 
     add_beton_tag: tag add beton
     del_beton_tag: tag del beton
 
-It's a good practice to give your events names that describe what they are doing. Imagine you have 100 events, `foo24`, `bar65`, `baz12` etc. You would get lost pretty quickly. So, `add_beton_tag` event here simply adds `beton` tag to the player, `del_beton_tag` removes it. Save the file, reload the plugin and run this event. Nothing happens... or does it? Issue **/q t \<name\>** command (`t` is shortcut for `tags`). It should show you a list with few entries. Right now focus on `default.beton`, the rest are used by the default quest for Innkeeper. Alright, `default` is the name of the package in which the tag is, and `beton` is the name of the tag, as defined in `add_beton_tag` event. Now run `del_beton_tag` event. Guess what, `default.beton` disappeared from the list! And that's it, you know how to add and remove tags. Pretty useless.
+这种命名可以让你很好的知道它代表着什么.。假设你有100个事件如下, `foo24`, `bar65`, `baz12` 等等， 我想你会疯了的。 所有， `add_beton_tag` 事件在这代表给玩家添加 `beton` 标签, `del_beton_tag` 移除标签. 保存文件重载插件，然后运行这个事件。 嗯。。。有什么事情发生了吗? 输入 **/q t \<name\>** 指令(`t` 是 `tags` 的缩写)。 会给你显示一些列表条目， 现在注意 `default.beton`, 其余的条目都是归属于客栈老板的。 好了, `default` 是标签包的名字, 然后 `beton` 是标签的名字, 如同定义 `add_beton_tag` 事件。 现在运行 `del_beton_tag` 事件。  `default.beton` 从列表中消失了! And that's it, you know how to add and remove tags. Pretty useless.
 
 Nothing could be more wrong. Tags are one the most powerful things in BetonQuest. They just need to be used with `tag` condition. Open _conditions.yml_ and add
 
